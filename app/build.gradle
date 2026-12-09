@@ -1,3 +1,4 @@
+
 plugins {
     id 'com.android.application'
     id 'com.google.gms.google-services'
@@ -7,11 +8,9 @@ plugins {
 android {
     signingConfigs {
         debug {
-            storeFile file("../../keys/new.jks")
-            storePassword "123123"
-            keyAlias "key0"
-            keyPassword "123123"
+            // Menggunakan debug keystore bawaan Android
         }
+
         release {
             storeFile file("../../keys/new.jks")
             storePassword "123123"
@@ -19,8 +18,17 @@ android {
             keyPassword "123123"
         }
     }
+
     compileSdk 34
-    allprojects {repositories {maven { url 'https://maven.aliyun.com/repository/jcenter' }}}
+
+    allprojects {
+        repositories {
+            maven {
+                url 'https://maven.aliyun.com/repository/jcenter'
+            }
+        }
+    }
+
     namespace 'com.samp.mobile'
 
     defaultConfig {
@@ -43,6 +51,7 @@ android {
         jniLibs {
             excludes += ['META-INF/*']
         }
+
         resources {
             excludes += ['META-INF/*']
         }
@@ -63,38 +72,41 @@ android {
             minifyEnabled false
 
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+
+            // Menggunakan debug signing bawaan Android.
         }
+
         release {
             firebaseCrashlytics {
-                // Enable processing and uploading of native symbols to Firebase servers.
-                // By default, this is disabled to improve build speeds.
-                // This flag must be enabled to see properly-symbolicated native
-                // stack traces in the Crashlytics dashboard.
                 nativeSymbolUploadEnabled true
                 strippedNativeLibsDir 'build/intermediates/stripped_native_libs/release/out/lib'
                 unstrippedNativeLibsDir 'build/intermediates/merged_native_libs/release/out/lib'
             }
+
             debuggable false
             jniDebuggable false
             minifyEnabled false
+
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
             signingConfig signingConfigs.release
         }
-        all{
+
+        all {
             multiDexEnabled true
         }
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+
     lintOptions {
         checkReleaseBuilds false
-        // Or, if you prefer, you can continue to check for errors in release builds,
-        // but continue the build even when errors are found:
         abortOnError false
     }
+
     buildFeatures {
         prefab true
     }
@@ -102,11 +114,13 @@ android {
 
 dependencies {
     implementation fileTree(dir: "libs", include: ["*.jar"])
+
     implementation 'androidx.appcompat:appcompat:1.1.0'
     implementation "com.google.android.material:material:1.3.0"
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'androidx.navigation:navigation-fragment:2.3.5'
     implementation 'androidx.navigation:navigation-ui:2.3.5'
+
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
